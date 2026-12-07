@@ -95,13 +95,9 @@ const aboutData: UpdatedAboutData = {
     },
     {
       title: "Cinema & MCU Lore",
-      description: "Big movie buff with a soft spot for Marvel storytelling, timeline rabbit holes, and fan theories—which inspired my MCU Theories project.",
-      highlight: {
-        label: "Explore MCU Theories",
-        href: "https://www.labs.deepakpun.com",
-        target: "_blank"
-      }
+      description: "Big movie buff with a soft spot for Marvel storytelling, timeline rabbit holes, and fan theories.",
     }
+
   ]
 }
 
