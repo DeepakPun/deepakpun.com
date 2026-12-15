@@ -150,12 +150,7 @@ export default function Hero() {
             experience. I build reliable web applications, containerized{" "}
             <span className="text-white font-medium">Docker</span> services, and
             automated{" "}
-            <span className="text-white font-medium">CI/CD pipelines</span>{" "}
-            backed by{" "}
-            <span className="text-white font-medium">
-              Prometheus and Grafana
-            </span>{" "}
-            observability across{" "}
+            <span className="text-white font-medium">CI/CD pipelines</span> across{" "}
             <span className="text-white font-medium">AWS</span> and{" "}
             <span className="text-white font-medium">DigitalOcean</span>.
           </p>
@@ -169,19 +164,12 @@ export default function Hero() {
                 </span>
                 <span>Deployment_Architecture</span>
               </div>
-              <span className="text-white/40">
-                DOCKER // NGINX
-                {/* // GRAFANA // LOKI */}
-              </span>
+              <span className="text-white/40">DOCKER // NGINX // GITHUB ACTIONS // VITEST</span>
             </div>
             <p className="text-sm text-slate-300/75 leading-relaxed">
               Currently orchestrating containerized{" "}
-              <span className="text-white font-medium">
-                Next.js and Node.js
-              </span>{" "}
-              microservices where GitHub Actions run automated Vitest checks,
-              ship Docker releases, and stream live telemetry into Grafana and
-              Loki.
+              <span className="text-white font-medium">Next.js and Node.js</span>{" "}
+              microservices where GitHub Actions run automated Vitest checks and ship Docker releases.
             </p>
           </div>
         </div>
