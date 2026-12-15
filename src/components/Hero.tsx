@@ -4,11 +4,12 @@ import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  ClipboardList,
   Code2,
-  Container,
-  FileText,
-  GitBranch,
+  ShieldCheck,
+  Rocket,
   Activity,
+  FileText,
 } from "lucide-react";
 
 const spaceGrotesk = Space_Grotesk({
@@ -21,47 +22,57 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-sans",
+  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
   variable: "--font-mono",
+  preload: false,
 });
 
 export default function Hero() {
   const steps = [
     {
-      stage: "CODE",
-      title: "01. Dev",
-      desc: "Next.js, Node and Vitest",
-      icon: Code2,
+      stage: "PLAN",
+      title: "01. Plan",
+      desc: "Scope, design and threat model",
+      icon: ClipboardList,
       accent: "text-blue-400 border-blue-400/30 bg-blue-500/10",
       implemented: true,
     },
     {
-      stage: "CI/CD",
-      title: "02. Push",
-      desc: "GitHub and GH Actions",
-      icon: GitBranch,
+      stage: "BUILD",
+      title: "02. Build",
+      desc: "Code, test and containerize",
+      icon: Code2,
       accent: "text-cyan-400 border-cyan-400/30 bg-cyan-500/10",
       implemented: true,
     },
     {
+      stage: "SECURE",
+      title: "03. Secure",
+      desc: "Scan, harden and verify",
+      icon: ShieldCheck,
+      accent: "text-violet-400 border-violet-400/30 bg-violet-500/10",
+      implemented: true,
+    },
+    {
       stage: "SHIP",
-      title: "03. Deploy",
-      desc: "Docker and AWS / DO",
-      icon: Container,
+      title: "04. Deploy",
+      desc: "Automate release and rollback",
+      icon: Rocket,
       accent: "text-teal-400 border-teal-400/30 bg-teal-500/10",
       implemented: true,
     },
     {
-      stage: "OBS",
-      title: "04. Monitor",
-      desc: "Grafana, Prom and Loki",
+      stage: "OBSERVE",
+      title: "05. Monitor",
+      desc: "Observe, alert and improve",
       icon: Activity,
       accent: "text-emerald-400 border-emerald-400/30 bg-emerald-500/10",
-      implemented: false,
+      implemented: true,
     },
   ];
 
@@ -71,23 +82,11 @@ export default function Hero() {
   const feedbackSource =
     visibleCount > 0 ? visibleSteps[lastVisibleIndex] : steps[0];
 
-  const feedbackLabel =
-    feedbackSource.stage === "OBS"
-      ? "logs, alerts and metrics feedback to dev"
-      : feedbackSource.stage === "SHIP"
-        ? "deploy feedback to dev"
-        : feedbackSource.stage === "CI/CD"
-          ? "push feedback to dev"
-          : "code feedback to dev";
+  const lastStepName =
+    feedbackSource.title.split(". ")[1]?.toLowerCase() ?? "monitor";
 
-  const mobileFeedbackLabel =
-    feedbackSource.stage === "OBS"
-      ? "metrics and logs loop back to 01. dev"
-      : feedbackSource.stage === "SHIP"
-        ? "deploy feedback loops back to 01. dev"
-        : feedbackSource.stage === "CI/CD"
-          ? "push feedback loops back to 01. dev"
-          : "code feedback loops back to 01. dev";
+  const feedbackLabel = `${lastStepName} feedback to plan`;
+  const mobileFeedbackLabel = `${lastStepName} feedback loops back to 01. plan`;
 
   const leftPct = visibleCount > 0 ? (1 / (2 * visibleCount)) * 100 : 0;
   const centerPct =
@@ -177,7 +176,7 @@ export default function Hero() {
         {/* Centered Continuous DevOps Loop Section */}
         <div className="w-full max-w-6xl mx-auto pt-6 border-t border-white/10">
           <div className="flex items-center justify-around mb-4 font-mono text-xs uppercase tracking-widest text-white/45">
-            <span>CI/CD_CONTINUOUS_FEEDBACK_LOOP</span>
+            <span>DEVSECOPS_CONTINUOUS_FEEDBACK_LOOP</span>
             <span className="text-emerald-400/90">STATUS: HEALTHY</span>
           </div>
 
@@ -226,7 +225,7 @@ export default function Hero() {
                 style={{ left: `${leftPct}%`, right: `${rightPct}%` }}
                 className="absolute top-0 h-5 border-b border-l border-r border-dashed border-emerald-400/40 rounded-b-xl flex items-center justify-center"
               >
-                {/* Upward Arrowhead pointing back into middle of 01. Dev */}
+                {/* Upward Arrowhead pointing back into middle of 01. Plan */}
                 <span className="absolute -top-2 left-0 -translate-x-1/2 text-blue-400 text-xs leading-none">
                   ▲
                 </span>
