@@ -30,7 +30,7 @@ const skillLabels: Record<string, string> = {
 
 export default function ResumePage() {
     return (
-        <main className="max-w-4xl mx-auto px-6 md:px-12 py-24 text-white">
+        <main className="max-w-6xl mx-auto px-6 md:px-12 py-24 text-white">
             {/* Header & Dynamic Download CTA */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-white/10 pb-8 mb-8">
                 <div>

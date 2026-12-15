@@ -8,7 +8,7 @@ import {
   User,
   // BookOpen,
 } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+// import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export const NAV_LINKS = [
   { name: "/", href: "/", icon: Home },
@@ -26,7 +26,7 @@ export const NAV_LINKS = [
   // { name: 'Ecosystem1', href: '/projects', icon: LayoutGrid },
 ];
 
-export const SOCIAL_LINKS = [
-  { icon: FaGithub, href: "https://github.com" },
-  { icon: FaLinkedin, href: "https://linkedin.com" },
-];
+// export const SOCIAL_LINKS = [
+//   { icon: FaGithub, href: "github.com/DeepakPun" },
+//   { icon: FaLinkedin, href: "linkedin.com/in/mrpun" },
+// ];

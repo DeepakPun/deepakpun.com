@@ -18,11 +18,11 @@ export const resumeData = {
     name: "DEEPAK PUN",
     title: "Full-Stack Developer & Cloud / DevOps Engineer",
     contact: {
-        email: "iamdeepakpoon@gmail.com",
+        email: "contact@deepakpun.com",
         location: "Parkville, MD",
         website: "deepakpun.com",
-        linkedin: "www.linkedin.com/in/mrpun",
-        github: "www.github.com/DeepakPun",
+        linkedin: "https://www.linkedin.com/in/mrpun",
+        github: "https://www.github.com/DeepakPun",
     },
     summary:
         "Hands-on Full-Stack Developer and Cloud/DevOps Engineer passionate about building, containerizing, and deploying resilient web applications with minimal downtime. Experienced across the full stack (React, Next.js, Node.js, MongoDB) and cloud infrastructure (Docker, GitHub Actions CI/CD, AWS, Linux). Seeking a Junior Full-Stack, DevOps, or Cloud Engineer role to deliver scalable software and reliable systems.",
@@ -75,3 +75,18 @@ export const resumeData = {
         "Implemented AWS CloudWatch billing alarms and cost-monitoring budgets to track usage and prevent unexpected cloud spend.",
     ],
 };
+
+// 1. Target Specific Job Titles & Local Sectors:
+// 	• Search Titles: 
+//      Junior Full - Stack Developer, 
+//      Associate Software Engineer, 
+//      Junior Cloud Engineer, 
+//      Junior DevOps Engineer, 
+//      Platform Support Engineer, 
+//      Technical Solutions Engineer.
+// 	• Local Ecosystems: 
+//      Look at healthcare tech(Johns Hopkins, UMMS), 
+//      fintech / enterprise firms in Harbor East / Downtown Baltimore, 
+//      and commercial tech contractors in 
+//      Columbia / Fort Meade / Tysons Corner(many have commercial arms 
+//       that don't require a security clearance to start).

@@ -24,8 +24,8 @@ export const COURSE_PROJECTS: CourseProject[] = [
         type: "Full-Stack",
         description:
             "Campgrounds review platform featuring user authentication, interactive maps, and cloud image uploads.",
-        liveUrl: "https://yelpcamp.deepakpun.com",
-        githubUrl: "https://github.com/DeepakPun/YelpCamp",
+        liveUrl: "yelpcamp.deepakpun.com",
+        githubUrl: "github.com/DeepakPun/YelpCamp",
         tags: ["Node.js", "Express", "MongoDB", "EJS"],
     },
 ];
