@@ -28,11 +28,11 @@ export const CAPSTONE_PROJECTS: CapstoneProject[] = [
         title: "SnipScale",
         summary:
             "A decoupled, microservice-based URL shortener and live DevOps sandbox—built to practice container virtualization, automated pipeline assertions, redirect slug generation, and real-time click tracking.",
-        liveLink: "labs.deepakpun.com",
+        liveLink: "https://www.labs.deepakpun.com",
         liveLabel: "Launch SnipScale",
-        docsLink: "notes.deepakpun.com/notes/en/microservices-architecture/",
+        docsLink: "https://www.notes.deepakpun.com/notes/en/microservices-architecture/",
         docsLabel: "How I Did It",
-        githubLink: "github.com/DeepakPun/snipscale",
+        githubLink: "https://github.com/DeepakPun/snipscale",
         techStack: [
             "Docker Microservices",
             "MongoDB",
@@ -56,9 +56,9 @@ export const CAPSTONE_PROJECTS: CapstoneProject[] = [
         title: "Serverless Full-Stack",
         summary:
             "A decoupled React and Express REST architecture deployed natively on AWS—combining private S3 storage, CloudFront edge routing, AWS Amplify CI/CD, and Lambda + API Gateway with strict IAM and CORS controls, followed by a full FinOps teardown.",
-        docsLink: "notes.deepakpun.com/notes/en/aws-serverless-fullstack/",
+        docsLink: "https://www.notes.deepakpun.com/notes/en/aws-serverless-fullstack/",
         docsLabel: "How I Did It",
-        githubLink: "github.com/DeepakPun/aws-fullstack-dep.git",
+        githubLink: "https://github.com/DeepakPun/aws-fullstack-dep.git",
         techStack: [
             "AWS Lambda & API Gateway",
             "S3 & CloudFront (OAC)",
