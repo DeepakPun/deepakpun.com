@@ -146,7 +146,7 @@ export default function Hero() {
             <span className="text-white font-medium">Full-Stack Developer</span>{" "}
             with hands-on{" "}
             <span className="text-white font-medium">cloud infrastructure</span>{" "}
-            experience. I build reliable web applications, containerized{" "}
+            experience. I build scalable web applications, containerized{" "}
             <span className="text-white font-medium">Docker</span> services, and
             automated{" "}
             <span className="text-white font-medium">CI/CD pipelines</span> across{" "}

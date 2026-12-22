@@ -1,34 +1,49 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { resumeData } from "@/constants/resumeData";
-import { ResumePDF } from "@/components/ResumePDF";
-import { Download, ExternalLink, Eye, Mail, MapPin } from "lucide-react";
+import { resumeData, type SkillCategory } from "@/constants/resumeData";
+import { ExternalLink, Mail, MapPin } from "lucide-react";
 
-const PDFDownloadLink = dynamic(
-    () => import("@react-pdf/renderer").then((mod) => mod.PDFDownloadLink),
+const ResumeActions = dynamic(
+    () =>
+        import("@/components/ResumeActions").then((mod) => mod.ResumeActions),
     {
         ssr: false,
         loading: () => (
-            <span className="px-5 py-2.5 text-xs font-mono uppercase tracking-wider bg-white/5 text-white/50 rounded-full border border-white/10">
-                Initializing PDF...
-            </span>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <span className="px-5 py-3 text-xs font-mono uppercase tracking-wider bg-zinc-900/90 text-white/50 rounded-full border border-white/15">
+                    Loading...
+                </span>
+                <span className="px-6 py-3 text-xs font-mono uppercase tracking-wider bg-teal-400/40 text-zinc-950/60 rounded-full">
+                    Initializing PDF...
+                </span>
+            </div>
         ),
     }
 );
 
-const BlobProvider = dynamic(
-    () => import("@react-pdf/renderer").then((mod) => mod.BlobProvider),
-    { ssr: false }
-);
-
-const skillLabels: Record<string, string> = {
+const skillLabels: Record<SkillCategory, string> = {
     frontend: "FRONTEND",
-    backend: "BACKEND",
-    opsAndData: "OPS & DATA",
+    backendAndDatabases: "BACKEND & DATABASES",
+    opsAndCloud: "OPS & CLOUD",
+    observabilityAndTesting: "OBSERVABILITY & TESTING",
 };
 
+const skillOrder: SkillCategory[] = [
+    "frontend",
+    "backendAndDatabases",
+    "opsAndCloud",
+    "observabilityAndTesting",
+];
+
+const formatHref = (url: string) =>
+    url.startsWith("http") ? url : `https://${url}`;
+
+const displayUrl = (url: string) =>
+    url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
 export default function ResumePage() {
+
     return (
         <main className="max-w-6xl mx-auto px-6 md:px-12 py-24 text-white">
             {/* Header & Dynamic Download CTA */}
@@ -46,39 +61,11 @@ export default function ResumePage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
-                    {/* Preview PDF in a new tab */}
-                    <BlobProvider document={<ResumePDF />}>
-                        {({ url, loading }) => (
-                            <a
-                                href={url || "#"}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-disabled={loading || !url}
-                                className="inline-flex items-center justify-center gap-2 bg-zinc-900/90 hover:bg-zinc-800 text-white border border-white/15 hover:border-teal-400/50 font-mono text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-full transition"
-                            >
-                                <Eye className="w-4 h-4 text-teal-400" />
-                                {loading ? "Loading..." : "Preview PDF"}
-                            </a>
-                        )}
-                    </BlobProvider>
-
-                    {/* Direct Download */}
-                    <PDFDownloadLink
-                        document={<ResumePDF />}
-                        fileName="Deepak_Pun_Resume.pdf"
-                        className="inline-flex items-center justify-center gap-2 bg-teal-400 hover:bg-teal-300 text-zinc-950 font-mono text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-full transition"
-                    >
-                        {({ loading }) => (
-                            <>
-                                <Download className="w-4 h-4" />
-                                {loading ? "Building..." : "Download PDF"}
-                            </>
-                        )}
-                    </PDFDownloadLink>
+                    <ResumeActions />
                 </div>
             </div>
 
-            {/* Contact Metadata Strip (no redundant deepakpun.com link) */}
+            {/* Contact Metadata Strip */}
             <div className="flex flex-wrap gap-x-6 gap-y-2.5 text-xs text-white/80 bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl px-5 py-4 mb-10 font-mono">
                 <span className="inline-flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-teal-400" />
@@ -92,20 +79,28 @@ export default function ResumePage() {
                     {resumeData.contact.email}
                 </a>
                 <a
-                    href={`https://${resumeData.contact.github}`}
+                    href={formatHref(resumeData.contact.website)}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="hover:text-teal-400 transition underline underline-offset-4"
                 >
-                    {resumeData.contact.github}
+                    {displayUrl(resumeData.contact.website)}
                 </a>
                 <a
-                    href={`https://${resumeData.contact.linkedin}`}
+                    href={formatHref(resumeData.contact.github)}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="hover:text-teal-400 transition underline underline-offset-4"
                 >
-                    {resumeData.contact.linkedin}
+                    {displayUrl(resumeData.contact.github)}
+                </a>
+                <a
+                    href={formatHref(resumeData.contact.linkedin)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-teal-400 transition underline underline-offset-4"
+                >
+                    {displayUrl(resumeData.contact.linkedin)}
                 </a>
             </div>
 
@@ -122,20 +117,20 @@ export default function ResumePage() {
                 <h2 className="text-xs font-mono font-bold uppercase tracking-[0.3em] text-teal-400 mb-4">
                     02 // TECHNICAL_SKILLS
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {Object.entries(resumeData.skills).map(([key, items]) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {skillOrder.map((key) => (
                         <div
                             key={key}
                             className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-5"
                         >
                             <h3 className="font-mono text-xs font-bold tracking-[0.2em] text-teal-400 uppercase mb-3">
-                                {skillLabels[key] || key}
+                                {skillLabels[key]}
                             </h3>
                             <div className="flex flex-wrap gap-2">
-                                {items.map((skill) => (
+                                {resumeData.skills[key].map((skill) => (
                                     <span
                                         key={skill}
-                                        className="bg-white/5 text-white border border-white/10 px-3 py-1 rounded-full text-xs font-mono"
+                                        className="bg-white/5 text-white border border-white/10 px-3 py-1.5 rounded-lg text-xs font-mono leading-relaxed"
                                     >
                                         {skill}
                                     </span>
@@ -152,26 +147,42 @@ export default function ResumePage() {
                     03 // ENGINEERING_PROJECTS
                 </h2>
                 <div className="space-y-4">
-                    {resumeData.projects.map((project, idx) => (
+                    {resumeData.projects.map((project) => (
                         <div
-                            key={idx}
-                            className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6"
+                            key={project.name}
+                            className={
+                                project.featured
+                                    ? "relative overflow-hidden rounded-2xl border border-teal-400/40 bg-teal-400/[0.07] backdrop-blur-xl p-6 sm:p-7"
+                                    : "bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6"
+                            }
                         >
-                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1.5">
-                                <h3 className="font-bold text-lg text-white">{project.name}</h3>
-                                {project.url !== "deepakpun.com" && (
+                            {project.featured && (
+                                <>
+                                    <span
+                                        aria-hidden="true"
+                                        className="absolute inset-y-0 left-0 w-1 bg-teal-400"
+                                    />
+                                    <p className="mb-3 font-mono text- font-bold uppercase tracking-[0.25em] text-teal-300">
+                                        Featured system
+                                    </p>
+                                </>
+                            )}
+                            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-1.5">
+                                <h3
+                                    className={`font-bold text-white min-w-0 ${project.featured ? "text-xl sm:text-2xl" : "text-lg"
+                                        }`}
+                                >
+                                    {project.name}
+                                </h3>
+                                {project.url && project.url !== "deepakpun.com" && (
                                     <a
-                                        href={
-                                            project.url.startsWith("http")
-                                                ? project.url
-                                                : `https://${project.url}`
-                                        }
+                                        href={formatHref(project.url)}
                                         target="_blank"
-                                        rel="noreferrer"
-                                        className="inline-flex items-center gap-1 text-xs font-mono text-teal-400 hover:underline"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-start sm:justify-end gap-1 text-xs font-mono text-teal-400 hover:underline break-all sm:max-w-[45%] sm:text-right shrink-0"
                                     >
-                                        {project.url}
-                                        <ExternalLink className="w-3 h-3" />
+                                        {displayUrl(project.url)}
+                                        <ExternalLink className="w-3 h-3 shrink-0 mt-0.5" />
                                     </a>
                                 )}
                             </div>
@@ -188,17 +199,44 @@ export default function ResumePage() {
                 </div>
             </section>
 
-            {/* AWS & Cloud Experience */}
-            <section>
+            {/* Certifications & Cloud Labs */}
+            <section className="mb-10">
                 <h2 className="text-xs font-mono font-bold uppercase tracking-[0.3em] text-teal-400 mb-4">
-                    04 // AWS_&_CLOUD_INFRASTRUCTURE
+                    04 // CERTIFICATIONS_&amp;_CLOUD_LABS
                 </h2>
                 <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6">
                     <ul className="list-disc list-outside ml-4 space-y-1.5 text-sm text-white/80">
-                        {resumeData.cloudExperience.map((item, idx) => (
+                        {resumeData.certificationsAndLabs.map((item, idx) => (
                             <li key={idx}>{item}</li>
                         ))}
                     </ul>
+                </div>
+            </section>
+
+            {/* Work Experience */}
+            <section>
+                <h2 className="text-xs font-mono font-bold uppercase tracking-[0.3em] text-teal-400 mb-4">
+                    05 // WORK_EXPERIENCE
+                </h2>
+                <div className="space-y-4">
+                    {resumeData.experience.map((job) => (
+                        <div
+                            key={`${job.company}-${job.role}`}
+                            className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6"
+                        >
+                            <h3 className="font-bold text-lg text-white mb-3">
+                                {job.role}{" "}
+                                <span className="text-teal-400 font-mono text-sm font-normal">
+                                    {"//"} {job.company}
+                                </span>
+                            </h3>
+                            <ul className="list-disc list-outside ml-4 space-y-1.5 text-sm text-white/80">
+                                {job.highlights.map((bullet, bIdx) => (
+                                    <li key={bIdx}>{bullet}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
                 </div>
             </section>
         </main>

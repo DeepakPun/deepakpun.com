@@ -13,6 +13,7 @@ export interface CapstoneProject {
     docsLink?: string;
     docsLabel?: string;
     githubLink?: string;
+    featured?: boolean;
     finopsNote?: string;
     techStack: string[];
     status: "LIVE" | "ARCHIVED_FINOPS" | "IN_PROGRESS";
@@ -27,18 +28,22 @@ export const CAPSTONE_PROJECTS: CapstoneProject[] = [
         highlightText: "Foundation // First Deployment",
         title: "SnipScale",
         summary:
-            "A decoupled, microservice-based URL shortener and live DevOps sandbox—built to practice container virtualization, automated pipeline assertions, redirect slug generation, and real-time click tracking.",
+            "A live DevOps sandbox and URL shortener built from decoupled microservices, with containerized services, automated CI/CD checks, short-link redirects, and real-time click tracking.",
         liveLink: "https://labs.deepakpun.com",
         liveLabel: "Launch SnipScale",
         docsLink: "https://notes.deepakpun.com/notes/en/microservices-architecture/",
         docsLabel: "How I Did It",
         githubLink: "https://github.com/DeepakPun/snipscale",
+        featured: true,
         techStack: [
-            "Docker Microservices",
+            "Next.js",
+            "Node.js & Express",
+            "Docker & Docker Compose",
             "MongoDB",
+            "Nginx & SSL/TLS",
             "Vitest & Supertest",
             "DigitalOcean",
-            "CI/CD",
+            "GitHub Actions CI/CD",
         ],
         status: "LIVE",
         resumeHighlights: [
@@ -55,10 +60,12 @@ export const CAPSTONE_PROJECTS: CapstoneProject[] = [
         highlightText: "Serverless // AWS Cloud",
         title: "Serverless Full-Stack",
         summary:
-            "A decoupled React and Express REST architecture deployed natively on AWS—combining private S3 storage, CloudFront edge routing, AWS Amplify CI/CD, and Lambda + API Gateway with strict IAM and CORS controls, followed by a full FinOps teardown.",
+            "A decoupled React and Express REST architecture deployed natively on AWS, combining private S3 storage, CloudFront edge routing, AWS Amplify CI/CD, and Lambda + API Gateway with strict IAM and CORS controls, followed by a full FinOps teardown.",
         docsLink: "https://notes.deepakpun.com/notes/en/aws-serverless-fullstack/",
         docsLabel: "How I Did It",
-        githubLink: "https://github.com/DeepakPun/aws-fullstack-dep.git",
+        githubLink: "https://github.com/DeepakPun/aws-fullstack-dep",
+        finopsNote: "Torn down after verification. $0.00 ongoing cost.",
+        featured: false,
         techStack: [
             "AWS Lambda & API Gateway",
             "S3 & CloudFront (OAC)",

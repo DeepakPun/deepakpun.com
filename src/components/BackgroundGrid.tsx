@@ -53,7 +53,7 @@ export default function BackgroundGrid() {
       </div>
 
       {/* Grain Texture */}
-      <div className="absolute inset-0 z-0 opacity-[0.02] pointer-events-none bg-[url('https://vercel.app')]" />
+      {/* <div className="absolute inset-0 z-0 opacity-[0.02] pointer-events-none bg-[url('https://vercel.app')]" /> */}
     </div>
   )
 }

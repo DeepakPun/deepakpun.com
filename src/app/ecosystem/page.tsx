@@ -2,7 +2,7 @@
 
 import { motion, type Variants } from "framer-motion";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
-import { ExternalLink, Terminal, BookOpen, ArrowUpRight } from "lucide-react";
+import { ExternalLink, Terminal, BookOpen, ArrowUpRight, Sparkles } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import {
   CAPSTONE_PROJECTS,
@@ -146,7 +146,9 @@ export default function EcosystemLabsMenu() {
 
       {CAPSTONE_PROJECTS.map((capstone) => {
         const tierStyle = TIER_STYLES[capstone.tier];
+        // eslint-disable-next-line
         const statusStyle = STATUS_STYLES[capstone.status];
+        const isFeatured = capstone.featured === true
         const titleWords = capstone.title.split(" ");
         const lastWord = titleWords.pop() ?? "";
         const leadingTitle = titleWords.join(" ");
@@ -158,11 +160,13 @@ export default function EcosystemLabsMenu() {
             className="relative group"
           >
             <div
-              className={`absolute -inset-0.5 bg-linear-to-r ${tierStyle.glow} rounded-[1.25rem] blur-md opacity-70 group-hover:opacity-100 transition duration-500`}
+              className={`absolute -inset-0.5 bg-linear-to-r ${tierStyle.glow} rounded-[1.25rem] blur-md opacity-70 group-hover:opacity-100 transition duration-500 ${isFeatured ? "opacity-100 blur-lg" : "opacity-70 blur-md group-hover:opacity-100"
+                }`}
             />
 
             <div
-              className={`relative p-5 md:p-6 rounded-2xl bg-zinc-950/90 backdrop-blur-3xl border ${tierStyle.border} ${tierStyle.shadow} overflow-hidden`}
+              className={`relative p-5 md:p-6 rounded-2xl bg-zinc-950/90 backdrop-blur-3xl border ${tierStyle.border} ${tierStyle.shadow} overflow-hidden ${isFeatured ? "ring-1 ring-white/25" : ""
+                }`}
             >
               <div
                 className={`absolute -top-20 -right-20 w-44 h-44 ${tierStyle.orbTop} blur-3xl rounded-full pointer-events-none`}
@@ -179,14 +183,21 @@ export default function EcosystemLabsMenu() {
                     >
                       CAPSTONE // {capstone.capstoneNumber}
                     </span>
-
-                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/5 border border-white/10">
-                      <span className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-white/80">
-                        {capstone.highlightText}
+                    {isFeatured && (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-white bg-white text-zinc-950 text-xs font-mono font-bold uppercase tracking-widest">
+                        <Sparkles className="h-3 w-3" />
+                        Featured System
                       </span>
-                    </div>
+                    )}
+                    {!isFeatured && (
+                      <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/5 border border-white/10">
+                        <span className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-white/80">
+                          {capstone.highlightText}
+                        </span>
+                      </div>
+                    )}
 
-                    <div
+                    {/* <div
                       className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border ${statusStyle.bg}`}
                     >
                       <span
@@ -197,23 +208,26 @@ export default function EcosystemLabsMenu() {
                       >
                         {statusStyle.label}
                       </span>
-                    </div>
+                    </div> */}
                   </div>
 
-                  <h2 className="font-(family-name:--font-display) text-xl md:text-2xl font-bold text-white leading-tight tracking-tight">
+                  <h2
+                    className={`font-(family-name:--font-display) font-bold text-white leading-tight tracking-tight ${isFeatured ? "text-2xl md:text-3xl" : "text-xl md:text-2xl"
+                      }`}
+                  >
                     {leadingTitle && `${leadingTitle} `}
                     <span className={tierStyle.titleAccent}>{lastWord}</span>
                   </h2>
 
-                  <p className="text-xs text-blue-100/70 leading-relaxed font-normal max-w-xl">
+                  <p className="text-sm text-blue-100/70 leading-relaxed font-normal max-w-xl">
                     {capstone.summary}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  <div className="flex flex-wrap items-center gap-1 pt-0.5">
                     {capstone.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="font-mono px-2 py-0.5 text-xs font-medium text-blue-200/80 bg-white/5 border border-white/10 rounded-md"
+                        className="whitespace-nowrap rounded-md border border-white/8 bg-white/4 px-1.5 py-1.5 font-mono text-xs font-medium leading-none text-blue-100/70"
                       >
                         {tech}
                       </span>
