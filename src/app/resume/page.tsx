@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { resumeData, type SkillCategory } from "@/constants/resumeData";
 import { ExternalLink, Mail, MapPin } from "lucide-react";
+const RESUME_LAST_UPDATED = 'December, 2026'
 
 const ResumeActions = dynamic(
     () =>
@@ -45,7 +46,7 @@ const displayUrl = (url: string) =>
 export default function ResumePage() {
 
     return (
-        <main className="max-w-6xl mx-auto px-6 md:px-12 py-24 text-white">
+        <main className="max-w-6xl mx-auto px-6 md:px-12 py-12 text-white">
             {/* Header & Dynamic Download CTA */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-white/10 pb-8 mb-8">
                 <div>
@@ -239,6 +240,9 @@ export default function ResumePage() {
                     ))}
                 </div>
             </section>
+            <footer className="mt-6 border-t pt-2 text-xs text-gray-500">
+                <p>Last updated: {RESUME_LAST_UPDATED}</p>
+            </footer>
         </main>
     );
 }

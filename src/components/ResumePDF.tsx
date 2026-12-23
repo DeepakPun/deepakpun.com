@@ -273,7 +273,6 @@ export function ResumePDF() {
                 </View>
 
                 {/* Work Experience */}
-                {/* Work Experience */}
                 <View style={styles.section}>
                     {resumeData.experience.length > 0 && (
                         <View wrap={false}>
